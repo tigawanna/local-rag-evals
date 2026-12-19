@@ -1,0 +1,8 @@
+# Embedding cache and scratch indexes: rebuilt by `go run ./cmd/eval`.
+.cache/
+# Downloaded public datasets (licences vary; `go run ./cmd/prepare` refetches).
+data/raw/
+data/scifact/
+# Run logs
+*.log
+data/synthetic/distractors.jsonl

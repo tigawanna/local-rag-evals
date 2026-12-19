@@ -1,0 +1,114 @@
+{"id":"syn-001","text":"Saffron Systems","relevant":["job-125"],"kind":"exact-name"}
+{"id":"syn-002","text":"Zephyr Analytics","relevant":["letter-180","job-170"],"kind":"exact-name"}
+{"id":"syn-003","text":"Ironbark Media","relevant":["job-051"],"kind":"exact-name"}
+{"id":"syn-004","text":"Acacia Energy","relevant":["job-052"],"kind":"exact-name"}
+{"id":"syn-005","text":"Juniper Health","relevant":["job-042"],"kind":"exact-name"}
+{"id":"syn-006","text":"Baobab Logistics","relevant":["job-030"],"kind":"exact-name"}
+{"id":"syn-007","text":"Cobalt Energy","relevant":["job-150"],"kind":"exact-name"}
+{"id":"syn-008","text":"Ironbark Labs","relevant":["letter-024","job-014"],"kind":"exact-name"}
+{"id":"syn-009","text":"Kestrel Capital","relevant":["job-186"],"kind":"exact-name"}
+{"id":"syn-010","text":"Juniper Systems","relevant":["job-136"],"kind":"exact-name"}
+{"id":"syn-011","text":"Marula Health","relevant":["job-076"],"kind":"exact-name"}
+{"id":"syn-012","text":"Meridian Media","relevant":["job-161"],"kind":"exact-name"}
+{"id":"syn-013","text":"Juniper Labs","relevant":["job-027"],"kind":"exact-name"}
+{"id":"syn-014","text":"Kestrel Logistics","relevant":["job-088"],"kind":"exact-name"}
+{"id":"syn-015","text":"Quartz Analytics","relevant":["job-149"],"kind":"exact-name"}
+{"id":"syn-016","text":"Tidewater Systems","relevant":["job-039"],"kind":"exact-name"}
+{"id":"syn-017","text":"mei tanaka","relevant":["resume-190"],"kind":"exact-name"}
+{"id":"syn-018","text":"sofia moreau","relevant":["resume-153"],"kind":"exact-name"}
+{"id":"syn-019","text":"Omar Haddad","relevant":["resume-081"],"kind":"exact-name"}
+{"id":"syn-020","text":"hana oyelaran","relevant":["resume-129"],"kind":"exact-name"}
+{"id":"syn-021","text":"Kofi Raman","relevant":["letter-192","resume-188"],"kind":"exact-name"}
+{"id":"syn-022","text":"Pavel Oyelaran","relevant":["letter-059","resume-055"],"kind":"exact-name"}
+{"id":"syn-023","text":"ingrid raman","relevant":["resume-154"],"kind":"exact-name"}
+{"id":"syn-024","text":"pavel nowak","relevant":["letter-168","resume-164"],"kind":"exact-name"}
+{"id":"syn-025","text":"priya lindqvist","relevant":["resume-178"],"kind":"exact-name"}
+{"id":"syn-026","text":"aisha achieng","relevant":["letter-144","resume-140"],"kind":"exact-name"}
+{"id":"syn-027","text":"mateo fischer","relevant":["letter-071","resume-067"],"kind":"exact-name"}
+{"id":"syn-028","text":"Tomasz Haddad","relevant":["resume-057"],"kind":"exact-name"}
+{"id":"syn-029","text":"mei mensah","relevant":["resume-058"],"kind":"exact-name"}
+{"id":"syn-030","text":"priya castillo","relevant":["resume-010"],"kind":"exact-name"}
+{"id":"syn-031","text":"zainab kowalczyk","relevant":["resume-022"],"kind":"exact-name"}
+{"id":"syn-032","text":"wanjiru kamau","relevant":["letter-131","resume-127"],"kind":"exact-name"}
+{"id":"syn-033","text":"SCORM Bloom's taxonomy","relevant":["job-077","job-078","resume-080","resume-081","resume-082"],"kind":"keyword"}
+{"id":"syn-034","text":"MATLAB QuantLib","relevant":["job-049","job-051","resume-055","resume-056","resume-057"],"kind":"keyword"}
+{"id":"syn-035","text":"life cycle assessment GHG Protocol","relevant":["job-112","resume-115","resume-117"],"kind":"keyword"}
+{"id":"syn-036","text":"Docusaurus Lisbon","relevant":["job-146"],"kind":"keyword"}
+{"id":"syn-037","text":"Epic","relevant":["job-037","job-038","job-039","job-040","job-041","resume-043","resume-045","resume-046"],"kind":"keyword"}
+{"id":"syn-038","text":"OpenAPI","relevant":["job-145","job-147","job-148","job-150","resume-151","resume-152","resume-153"],"kind":"keyword"}
+{"id":"syn-039","text":"Unreal Engine level blockout","relevant":["job-181","job-183","job-186","resume-187","resume-188"],"kind":"keyword"}
+{"id":"syn-040","text":"REDCap","relevant":["letter-036","job-025","job-028","job-029","job-030","resume-032","resume-033","resume-034"],"kind":"keyword"}
+{"id":"syn-041","text":"NSSF Excel macros","relevant":["job-062","job-063","job-064","job-065","resume-069","resume-070"],"kind":"keyword"}
+{"id":"syn-042","text":"triage phlebotomy","relevant":["job-042","resume-043","resume-044","resume-045","resume-046"],"kind":"keyword"}
+{"id":"syn-043","text":"Patroni","relevant":["job-013","job-015","job-017","job-018","resume-019","resume-020","resume-021","resume-022"],"kind":"keyword"}
+{"id":"syn-044","text":"phonics","relevant":["job-085","job-087","job-089","resume-091","resume-092","resume-094"],"kind":"keyword"}
+{"id":"syn-045","text":"SAP EWM RF scanners","relevant":["resume-140","resume-141"],"kind":"keyword"}
+{"id":"syn-046","text":"triage Epic Lisbon","relevant":["job-041","resume-045"],"kind":"keyword"}
+{"id":"syn-047","text":"wound care","relevant":["letter-047","letter-048","job-037","job-038","job-039","job-040","job-041","job-042","resume-044"],"kind":"keyword"}
+{"id":"syn-048","text":"GHG Protocol SBTi","relevant":["job-110","job-111","job-112","job-114","resume-116","resume-117","resume-118"],"kind":"keyword"}
+{"id":"syn-049","text":"Bloom's taxonomy","relevant":["letter-083","job-074","job-077","job-078","resume-079","resume-080","resume-081","resume-082"],"kind":"keyword"}
+{"id":"syn-050","text":"Terraform Kubernetes Berlin","relevant":["job-002"],"kind":"keyword"}
+{"id":"syn-051","text":"Nmap Lagos","relevant":["job-173","job-174"],"kind":"keyword"}
+{"id":"syn-052","text":"Houdini","relevant":["job-182","job-183","job-184","job-185","job-186","resume-189","resume-190"],"kind":"keyword"}
+{"id":"syn-053","text":"Bloom's taxonomy instructional design","relevant":["job-074","resume-079","resume-081"],"kind":"keyword"}
+{"id":"syn-054","text":"Prometheus Lisbon","relevant":["job-006"],"kind":"keyword"}
+{"id":"syn-055","text":"HL7 Tableau Lisbon","relevant":["job-026"],"kind":"keyword"}
+{"id":"syn-056","text":"Houdini Unreal Engine","relevant":["job-182","job-183","job-184","job-185","job-186","resume-190"],"kind":"keyword"}
+{"id":"syn-057","text":"Prometheus Terraform","relevant":["job-006","resume-009","resume-010"],"kind":"keyword"}
+{"id":"syn-058","text":"EYFS Berlin","relevant":["job-089","resume-092"],"kind":"keyword"}
+{"id":"syn-059","text":"Unreal Engine","relevant":["job-181","job-182","job-183","job-184","job-185","job-186","resume-187","resume-188","resume-190"],"kind":"keyword"}
+{"id":"syn-060","text":"triage wound care","relevant":["job-038","job-041","job-042","resume-044"],"kind":"keyword"}
+{"id":"syn-061","text":"OSCP Burp Suite","relevant":["job-169","job-171","job-172","job-174","resume-175","resume-177","resume-178"],"kind":"keyword"}
+{"id":"syn-062","text":"Montessori EYFS","relevant":["job-085","job-086","job-087","job-088","job-090","resume-092","resume-093"],"kind":"keyword"}
+{"id":"syn-063","text":"Metasploit Cape Town","relevant":["job-172"],"kind":"keyword"}
+{"id":"syn-064","text":"Samsara Nairobi","relevant":["job-124","resume-127"],"kind":"keyword"}
+{"id":"syn-065","text":"someone who keeps live servers from going down working from home","relevant":["job-003","resume-010"],"kind":"paraphrase"}
+{"id":"syn-066","text":"person who gets paged at night when the website breaks","relevant":["letter-011","letter-012","job-001","job-002","job-003","job-004","job-005","job-006","resume-007","resume-008","resume-009","resume-010"],"kind":"paraphrase"}
+{"id":"syn-067","text":"looks after where the company keeps its records","relevant":["letter-023","letter-024","job-013","job-014","job-015","job-016","job-017","job-018","resume-019","resume-020","resume-021","resume-022"],"kind":"paraphrase"}
+{"id":"syn-068","text":"expert who makes slow data lookups fast in the German capital","relevant":["job-016","job-017"],"kind":"paraphrase"}
+{"id":"syn-069","text":"numbers person working with medical studies","relevant":["letter-035","letter-036","job-025","job-026","job-027","job-028","job-029","job-030","resume-031","resume-032","resume-033","resume-034"],"kind":"paraphrase"}
+{"id":"syn-070","text":"turns hospital figures into insight about who gets better in the Western Cape","relevant":["resume-034"],"kind":"paraphrase"}
+{"id":"syn-071","text":"looks after sick people in a clinic in Portugal","relevant":["job-037","job-041","resume-045"],"kind":"paraphrase"}
+{"id":"syn-072","text":"caregiver who works shifts helping those recovering from operations in Kenya's capital","relevant":["job-039"],"kind":"paraphrase"}
+{"id":"syn-073","text":"maths expert at a bank predicting market moves working from home","relevant":["letter-060","job-054","resume-056"],"kind":"paraphrase"}
+{"id":"syn-074","text":"builds formulas that decide how much an option is worth","relevant":["letter-059","letter-060","job-049","job-050","job-051","job-052","job-053","job-054","resume-055","resume-056","resume-057","resume-058"],"kind":"paraphrase"}
+{"id":"syn-075","text":"makes sure everyone gets paid the right amount on time","relevant":["letter-071","letter-072","job-061","job-062","job-063","job-064","job-065","job-066","resume-067","resume-068","resume-069","resume-070"],"kind":"paraphrase"}
+{"id":"syn-076","text":"handles salaries and the tax taken from them in the Western Cape","relevant":["letter-071","job-066","resume-067"],"kind":"paraphrase"}
+{"id":"syn-077","text":"plans what pupils should learn each term","relevant":["letter-083","letter-084","job-073","job-074","job-075","job-076","job-077","job-078","resume-079","resume-080","resume-081","resume-082"],"kind":"paraphrase"}
+{"id":"syn-078","text":"creates school study programmes and tests","relevant":["letter-083","letter-084","job-073","job-074","job-075","job-076","job-077","job-078","resume-079","resume-080","resume-081","resume-082"],"kind":"paraphrase"}
+{"id":"syn-079","text":"works with little kids before primary school","relevant":["letter-095","letter-096","job-085","job-086","job-087","job-088","job-089","job-090","resume-091","resume-092","resume-093","resume-094"],"kind":"paraphrase"}
+{"id":"syn-080","text":"nursery educator for toddlers","relevant":["letter-095","letter-096","job-085","job-086","job-087","job-088","job-089","job-090","resume-091","resume-092","resume-093","resume-094"],"kind":"paraphrase"}
+{"id":"syn-081","text":"puts panels on roofs to make power from sunlight","relevant":["letter-107","letter-108","job-097","job-098","job-099","job-100","job-101","job-102","resume-103","resume-104","resume-105","resume-106"],"kind":"paraphrase"}
+{"id":"syn-082","text":"hands-on person setting up green electricity at homes","relevant":["letter-107","letter-108","job-097","job-098","job-099","job-100","job-101","job-102","resume-103","resume-104","resume-105","resume-106"],"kind":"paraphrase"}
+{"id":"syn-083","text":"tracks how much pollution a business is responsible for in Nigeria's biggest city","relevant":["job-113","resume-118"],"kind":"paraphrase"}
+{"id":"syn-084","text":"helps companies count and cut their climate impact in Kenya's capital","relevant":["job-111"],"kind":"paraphrase"}
+{"id":"syn-085","text":"runs the vans that bring parcels to people's doors in Portugal","relevant":["job-121"],"kind":"paraphrase"}
+{"id":"syn-086","text":"boss of the drivers and lorries","relevant":["letter-131","letter-132","job-121","job-122","job-123","job-124","job-125","job-126","resume-127","resume-128","resume-129","resume-130"],"kind":"paraphrase"}
+{"id":"syn-087","text":"keeps track of every box on the shelves","relevant":["letter-143","letter-144","job-133","job-134","job-135","job-136","job-137","job-138","resume-139","resume-140","resume-141","resume-142"],"kind":"paraphrase"}
+{"id":"syn-088","text":"makes sure the stockroom numbers match what is really there in Portugal","relevant":["job-137","resume-141"],"kind":"paraphrase"}
+{"id":"syn-089","text":"explains complicated software in plain words","relevant":["letter-155","letter-156","job-145","job-146","job-147","job-148","job-149","job-150","resume-151","resume-152","resume-153","resume-154"],"kind":"paraphrase"}
+{"id":"syn-090","text":"author of manuals for programmers","relevant":["letter-155","letter-156","job-145","job-146","job-147","job-148","job-149","job-150","resume-151","resume-152","resume-153","resume-154"],"kind":"paraphrase"}
+{"id":"syn-091","text":"makes radio-style shows people listen to on their phones in the Western Cape","relevant":["resume-165"],"kind":"paraphrase"}
+{"id":"syn-092","text":"records and cuts talk shows for streaming","relevant":["letter-167","letter-168","job-157","job-158","job-159","job-160","job-161","job-162","resume-163","resume-164","resume-165","resume-166"],"kind":"paraphrase"}
+{"id":"syn-093","text":"hired hacker who breaks in to show where the holes are","relevant":["letter-179","letter-180","job-169","job-170","job-171","job-172","job-173","job-174","resume-175","resume-176","resume-177","resume-178"],"kind":"paraphrase"}
+{"id":"syn-094","text":"ethical intruder testing company defences","relevant":["letter-179","letter-180","job-169","job-170","job-171","job-172","job-173","job-174","resume-175","resume-176","resume-177","resume-178"],"kind":"paraphrase"}
+{"id":"syn-095","text":"creates the worlds players explore in video games","relevant":["letter-191","letter-192","job-181","job-182","job-183","job-184","job-185","job-186","resume-187","resume-188","resume-189","resume-190"],"kind":"paraphrase"}
+{"id":"syn-096","text":"makes the stages and puzzles in console titles","relevant":["letter-191","letter-192","job-181","job-182","job-183","job-184","job-185","job-186","resume-187","resume-188","resume-189","resume-190"],"kind":"paraphrase"}
+{"id":"syn-097","text":"teaching","relevant":["letter-083","letter-084","job-073","job-074","job-075","job-076","job-077","job-078","resume-079","resume-080","resume-081","resume-082","letter-095","letter-096","job-085","job-086","job-087","job-088","job-089","job-090","resume-091","resume-092","resume-093","resume-094"],"kind":"vague"}
+{"id":"syn-098","text":"schools and learning","relevant":["letter-083","letter-084","job-073","job-074","job-075","job-076","job-077","job-078","resume-079","resume-080","resume-081","resume-082","letter-095","letter-096","job-085","job-086","job-087","job-088","job-089","job-090","resume-091","resume-092","resume-093","resume-094"],"kind":"vague"}
+{"id":"syn-099","text":"climate and clean power work","relevant":["letter-107","letter-108","job-097","job-098","job-099","job-100","job-101","job-102","resume-103","resume-104","resume-105","resume-106","letter-119","letter-120","job-109","job-110","job-111","job-112","job-113","job-114","resume-115","resume-116","resume-117","resume-118"],"kind":"vague"}
+{"id":"syn-100","text":"renewables","relevant":["letter-107","letter-108","job-097","job-098","job-099","job-100","job-101","job-102","resume-103","resume-104","resume-105","resume-106","letter-119","letter-120","job-109","job-110","job-111","job-112","job-113","job-114","resume-115","resume-116","resume-117","resume-118"],"kind":"vague"}
+{"id":"syn-101","text":"money related roles","relevant":["letter-059","letter-060","job-049","job-050","job-051","job-052","job-053","job-054","resume-055","resume-056","resume-057","resume-058","letter-071","letter-072","job-061","job-062","job-063","job-064","job-065","job-066","resume-067","resume-068","resume-069","resume-070"],"kind":"vague"}
+{"id":"syn-102","text":"working with accounts and markets","relevant":["letter-059","letter-060","job-049","job-050","job-051","job-052","job-053","job-054","resume-055","resume-056","resume-057","resume-058","letter-071","letter-072","job-061","job-062","job-063","job-064","job-065","job-066","resume-067","resume-068","resume-069","resume-070"],"kind":"vague"}
+{"id":"syn-103","text":"video games industry","relevant":["letter-191","letter-192","job-181","job-182","job-183","job-184","job-185","job-186","resume-187","resume-188","resume-189","resume-190"],"kind":"vague"}
+{"id":"syn-104","text":"making games","relevant":["letter-191","letter-192","job-181","job-182","job-183","job-184","job-185","job-186","resume-187","resume-188","resume-189","resume-190"],"kind":"vague"}
+{"id":"syn-105","text":"something in medicine","relevant":["letter-035","letter-036","job-025","job-026","job-027","job-028","job-029","job-030","resume-031","resume-032","resume-033","resume-034","letter-047","letter-048","job-037","job-038","job-039","job-040","job-041","job-042","resume-043","resume-044","resume-045","resume-046"],"kind":"vague"}
+{"id":"syn-106","text":"hospital jobs","relevant":["letter-035","letter-036","job-025","job-026","job-027","job-028","job-029","job-030","resume-031","resume-032","resume-033","resume-034","letter-047","letter-048","job-037","job-038","job-039","job-040","job-041","job-042","resume-043","resume-044","resume-045","resume-046"],"kind":"vague"}
+{"id":"syn-107","text":"backend ops stuff","relevant":["letter-011","letter-012","job-001","job-002","job-003","job-004","job-005","job-006","resume-007","resume-008","resume-009","resume-010","letter-023","letter-024","job-013","job-014","job-015","job-016","job-017","job-018","resume-019","resume-020","resume-021","resume-022"],"kind":"vague"}
+{"id":"syn-108","text":"keeping computer systems running","relevant":["letter-011","letter-012","job-001","job-002","job-003","job-004","job-005","job-006","resume-007","resume-008","resume-009","resume-010","letter-023","letter-024","job-013","job-014","job-015","job-016","job-017","job-018","resume-019","resume-020","resume-021","resume-022"],"kind":"vague"}
+{"id":"syn-109","text":"supply chain","relevant":["letter-131","letter-132","job-121","job-122","job-123","job-124","job-125","job-126","resume-127","resume-128","resume-129","resume-130","letter-143","letter-144","job-133","job-134","job-135","job-136","job-137","job-138","resume-139","resume-140","resume-141","resume-142"],"kind":"vague"}
+{"id":"syn-110","text":"moving goods around","relevant":["letter-131","letter-132","job-121","job-122","job-123","job-124","job-125","job-126","resume-127","resume-128","resume-129","resume-130","letter-143","letter-144","job-133","job-134","job-135","job-136","job-137","job-138","resume-139","resume-140","resume-141","resume-142"],"kind":"vague"}
+{"id":"syn-111","text":"creative writing and content","relevant":["letter-155","letter-156","job-145","job-146","job-147","job-148","job-149","job-150","resume-151","resume-152","resume-153","resume-154","letter-167","letter-168","job-157","job-158","job-159","job-160","job-161","job-162","resume-163","resume-164","resume-165","resume-166"],"kind":"vague"}
+{"id":"syn-112","text":"audio and words","relevant":["letter-155","letter-156","job-145","job-146","job-147","job-148","job-149","job-150","resume-151","resume-152","resume-153","resume-154","letter-167","letter-168","job-157","job-158","job-159","job-160","job-161","job-162","resume-163","resume-164","resume-165","resume-166"],"kind":"vague"}
+{"id":"syn-113","text":"cyber security","relevant":["letter-179","letter-180","job-169","job-170","job-171","job-172","job-173","job-174","resume-175","resume-176","resume-177","resume-178"],"kind":"vague"}
+{"id":"syn-114","text":"protecting against hackers","relevant":["letter-179","letter-180","job-169","job-170","job-171","job-172","job-173","job-174","resume-175","resume-176","resume-177","resume-178"],"kind":"vague"}

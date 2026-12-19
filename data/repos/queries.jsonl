@@ -1,0 +1,100 @@
+{"id":"repo-001","text":"zustand","relevant":["pmndrs/zustand"],"kind":"exact-name"}
+{"id":"repo-002","text":"tanstack router","relevant":["TanStack/router"],"kind":"exact-name"}
+{"id":"repo-003","text":"llama.cpp","relevant":["ggml-org/llama.cpp"],"kind":"exact-name"}
+{"id":"repo-004","text":"ripgrep","relevant":["BurntSushi/ripgrep"],"kind":"exact-name"}
+{"id":"repo-005","text":"uptime kuma","relevant":["louislam/uptime-kuma"],"kind":"exact-name"}
+{"id":"repo-006","text":"drizzle","relevant":["drizzle-team/drizzle-orm"],"kind":"exact-name"}
+{"id":"repo-007","text":"pocketbase","relevant":["pocketbase/pocketbase"],"kind":"exact-name"}
+{"id":"repo-008","text":"bubbletea","relevant":["charmbracelet/bubbletea"],"kind":"exact-name"}
+{"id":"repo-009","text":"lazygit","relevant":["jesseduffield/lazygit"],"kind":"exact-name"}
+{"id":"repo-010","text":"sqlite-vec","relevant":["asg017/sqlite-vec"],"kind":"exact-name"}
+{"id":"repo-011","text":"excalidraw","relevant":["excalidraw/excalidraw"],"kind":"exact-name"}
+{"id":"repo-012","text":"shadcn","relevant":["shadcn-ui/ui"],"kind":"exact-name"}
+{"id":"repo-013","text":"hono","relevant":["honojs/hono"],"kind":"exact-name"}
+{"id":"repo-014","text":"typst","relevant":["typst/typst"],"kind":"exact-name"}
+{"id":"repo-015","text":"immich","relevant":["immich-app/immich"],"kind":"exact-name"}
+{"id":"repo-016","text":"starship","relevant":["starship/starship"],"kind":"exact-name"}
+{"id":"repo-017","text":"goose","relevant":["pressly/goose"],"kind":"exact-name"}
+{"id":"repo-018","text":"tauri","relevant":["tauri-apps/tauri"],"kind":"exact-name"}
+{"id":"repo-019","text":"jotai","relevant":["pmndrs/jotai"],"kind":"exact-name"}
+{"id":"repo-020","text":"meilisearch","relevant":["meilisearch/meilisearch"],"kind":"exact-name"}
+{"id":"repo-021","text":"three.js","relevant":["mrdoob/three.js"],"kind":"exact-name"}
+{"id":"repo-022","text":"obs studio","relevant":["obsproject/obs-studio"],"kind":"exact-name"}
+{"id":"repo-023","text":"home assistant","relevant":["home-assistant/core"],"kind":"exact-name"}
+{"id":"repo-024","text":"whisper","relevant":["openai/whisper"],"kind":"exact-name"}
+{"id":"repo-025","text":"uv","relevant":["astral-sh/uv"],"kind":"exact-name"}
+{"id":"repo-026","text":"fuzzy finder","relevant":["junegunn/fzf"],"kind":"keyword"}
+{"id":"repo-027","text":"typescript orm","relevant":["prisma/prisma","drizzle-team/drizzle-orm"],"kind":"keyword"}
+{"id":"repo-028","text":"sqlite vector search extension","relevant":["asg017/sqlite-vec"],"kind":"keyword"}
+{"id":"repo-029","text":"schema validation typescript","relevant":["colinhacks/zod"],"kind":"keyword"}
+{"id":"repo-030","text":"end-to-end typesafe APIs","relevant":["trpc/trpc"],"kind":"keyword"}
+{"id":"repo-031","text":"headless table datagrid","relevant":["TanStack/table"],"kind":"keyword"}
+{"id":"repo-032","text":"reverse proxy automatic HTTPS","relevant":["caddyserver/caddy","traefik/traefik"],"kind":"keyword"}
+{"id":"repo-033","text":"static site generator","relevant":["gohugoio/hugo","withastro/astro"],"kind":"keyword"}
+{"id":"repo-034","text":"cat clone syntax highlighting","relevant":["sharkdp/bat"],"kind":"keyword"}
+{"id":"repo-035","text":"GPU terminal emulator","relevant":["alacritty/alacritty"],"kind":"keyword"}
+{"id":"repo-036","text":"time series metrics monitoring alerting","relevant":["prometheus/prometheus"],"kind":"keyword"}
+{"id":"repo-037","text":"infrastructure as code","relevant":["hashicorp/terraform","ansible/ansible"],"kind":"keyword"}
+{"id":"repo-038","text":"distributed key-value store raft","relevant":["etcd-io/etcd"],"kind":"keyword"}
+{"id":"repo-039","text":"S3 compatible object storage","relevant":["minio/minio"],"kind":"keyword"}
+{"id":"repo-040","text":"generate type-safe code from SQL","relevant":["sqlc-dev/sqlc"],"kind":"keyword"}
+{"id":"repo-041","text":"database migrations go","relevant":["pressly/goose"],"kind":"keyword"}
+{"id":"repo-042","text":"workflow automation","relevant":["n8n-io/n8n"],"kind":"keyword"}
+{"id":"repo-043","text":"vector database","relevant":["qdrant/qdrant"],"kind":"keyword"}
+{"id":"repo-044","text":"in-process analytical database","relevant":["duckdb/duckdb"],"kind":"keyword"}
+{"id":"repo-045","text":"speech recognition","relevant":["openai/whisper"],"kind":"keyword"}
+{"id":"repo-046","text":"web scraping crawling framework","relevant":["scrapy/scrapy"],"kind":"keyword"}
+{"id":"repo-047","text":"distributed task queue","relevant":["celery/celery"],"kind":"keyword"}
+{"id":"repo-048","text":"data validation type hints","relevant":["pydantic/pydantic"],"kind":"keyword"}
+{"id":"repo-049","text":"ActivityPub","relevant":["mastodon/mastodon"],"kind":"keyword"}
+{"id":"repo-050","text":"markup-based typesetting","relevant":["typst/typst"],"kind":"keyword"}
+{"id":"repo-051","text":"search inside files really quickly from the command line","relevant":["BurntSushi/ripgrep"],"kind":"paraphrase"}
+{"id":"repo-052","text":"find files by name, a friendlier alternative to the classic unix tool","relevant":["sharkdp/fd"],"kind":"paraphrase"}
+{"id":"repo-053","text":"run large language models on my own laptop","relevant":["ollama/ollama","ggml-org/llama.cpp"],"kind":"paraphrase"}
+{"id":"repo-054","text":"turn audio recordings into text","relevant":["openai/whisper"],"kind":"paraphrase"}
+{"id":"repo-055","text":"back up the pictures on my phone to my own server","relevant":["immich-app/immich","nextcloud/server","syncthing/syncthing"],"kind":"paraphrase"}
+{"id":"repo-056","text":"watch my films and tv shows from a home server","relevant":["jellyfin/jellyfin"],"kind":"paraphrase"}
+{"id":"repo-057","text":"check whether my websites are down and get pinged","relevant":["louislam/uptime-kuma"],"kind":"paraphrase"}
+{"id":"repo-058","text":"keep folders the same across my computers without the cloud","relevant":["syncthing/syncthing"],"kind":"paraphrase"}
+{"id":"repo-059","text":"hand-drawn looking diagrams on a shared canvas","relevant":["excalidraw/excalidraw"],"kind":"paraphrase"}
+{"id":"repo-060","text":"record or stream my screen live","relevant":["obsproject/obs-studio"],"kind":"paraphrase"}
+{"id":"repo-061","text":"convert video from one format to another","relevant":["FFmpeg/FFmpeg"],"kind":"paraphrase"}
+{"id":"repo-062","text":"free engine for making 2d and 3d games","relevant":["godotengine/godot"],"kind":"paraphrase"}
+{"id":"repo-063","text":"open source 3d modelling and animation suite","relevant":["blender/blender"],"kind":"paraphrase"}
+{"id":"repo-064","text":"one codebase for phone apps on ios and android","relevant":["flutter/flutter","facebook/react-native","expo/expo"],"kind":"paraphrase"}
+{"id":"repo-065","text":"pretty customizable shell prompt","relevant":["starship/starship","ohmyzsh/ohmyzsh"],"kind":"paraphrase"}
+{"id":"repo-066","text":"git in the terminal with a nice interface","relevant":["jesseduffield/lazygit"],"kind":"paraphrase"}
+{"id":"repo-067","text":"github from the command line","relevant":["cli/cli"],"kind":"paraphrase"}
+{"id":"repo-068","text":"very fast python linter written in rust","relevant":["astral-sh/ruff"],"kind":"paraphrase"}
+{"id":"repo-069","text":"replacement for pip that installs packages much faster","relevant":["astral-sh/uv"],"kind":"paraphrase"}
+{"id":"repo-070","text":"backend in a single file with auth, realtime and an admin UI","relevant":["pocketbase/pocketbase","supabase/supabase"],"kind":"paraphrase"}
+{"id":"repo-071","text":"draw charts and graphs in the browser","relevant":["d3/d3","chartjs/Chart.js"],"kind":"paraphrase"}
+{"id":"repo-072","text":"3d graphics in a web page","relevant":["mrdoob/three.js"],"kind":"paraphrase"}
+{"id":"repo-073","text":"make http calls from javascript","relevant":["axios/axios"],"kind":"paraphrase"}
+{"id":"repo-074","text":"split my terminal into panes and keep sessions after disconnecting","relevant":["tmux/tmux"],"kind":"paraphrase"}
+{"id":"repo-075","text":"control the lights and thermostat in my house","relevant":["home-assistant/core"],"kind":"paraphrase"}
+{"id":"repo-076","text":"decentralized twitter alternative","relevant":["mastodon/mastodon"],"kind":"paraphrase"}
+{"id":"repo-077","text":"load and fetch server data in react with caching","relevant":["TanStack/query"],"kind":"paraphrase"}
+{"id":"repo-078","text":"build terminal user interfaces in go","relevant":["charmbracelet/bubbletea"],"kind":"paraphrase"}
+{"id":"repo-079","text":"desktop apps with web tech","relevant":["electron/electron","tauri-apps/tauri","wailsapp/wails"],"kind":"vague"}
+{"id":"repo-080","text":"react state management","relevant":["pmndrs/zustand","reduxjs/redux","pmndrs/jotai","mobxjs/mobx"],"kind":"vague"}
+{"id":"repo-081","text":"go web framework","relevant":["gin-gonic/gin","labstack/echo","gofiber/fiber"],"kind":"vague"}
+{"id":"repo-082","text":"javascript bundler","relevant":["vitejs/vite","webpack/webpack","evanw/esbuild","rollup/rollup"],"kind":"vague"}
+{"id":"repo-083","text":"javascript runtime","relevant":["nodejs/node","denoland/deno","oven-sh/bun"],"kind":"vague"}
+{"id":"repo-084","text":"testing javascript","relevant":["jestjs/jest","vitest-dev/vitest","microsoft/playwright","cypress-io/cypress","puppeteer/puppeteer"],"kind":"vague"}
+{"id":"repo-085","text":"browser automation","relevant":["microsoft/playwright","puppeteer/puppeteer","cypress-io/cypress"],"kind":"vague"}
+{"id":"repo-086","text":"python web framework","relevant":["django/django","pallets/flask","fastapi/fastapi"],"kind":"vague"}
+{"id":"repo-087","text":"node backend framework","relevant":["expressjs/express","fastify/fastify","nestjs/nest","honojs/hono"],"kind":"vague"}
+{"id":"repo-088","text":"deep learning","relevant":["pytorch/pytorch","tensorflow/tensorflow","huggingface/transformers"],"kind":"vague"}
+{"id":"repo-089","text":"frontend ui framework","relevant":["facebook/react","vuejs/core","sveltejs/svelte","solidjs/solid","angular/angular","preactjs/preact"],"kind":"vague"}
+{"id":"repo-090","text":"search engine","relevant":["meilisearch/meilisearch","typesense/typesense","elastic/elasticsearch"],"kind":"vague"}
+{"id":"repo-091","text":"code editor","relevant":["neovim/neovim","vim/vim","microsoft/vscode","zed-industries/zed","helix-editor/helix"],"kind":"vague"}
+{"id":"repo-092","text":"python packaging","relevant":["astral-sh/uv","python-poetry/poetry"],"kind":"vague"}
+{"id":"repo-093","text":"code formatting and linting","relevant":["prettier/prettier","eslint/eslint","biomejs/biome","astral-sh/ruff"],"kind":"vague"}
+{"id":"repo-094","text":"databases","relevant":["redis/redis","postgres/postgres","duckdb/duckdb","qdrant/qdrant","etcd-io/etcd","asg017/sqlite-vec","supabase/supabase"],"kind":"vague"}
+{"id":"repo-095","text":"data science in python","relevant":["pandas-dev/pandas","numpy/numpy","scikit-learn/scikit-learn","matplotlib/matplotlib","jupyter/notebook"],"kind":"vague"}
+{"id":"repo-096","text":"self-hosted","relevant":["nextcloud/server","jellyfin/jellyfin","immich-app/immich","n8n-io/n8n","louislam/uptime-kuma","syncthing/syncthing","pocketbase/pocketbase"],"kind":"vague"}
+{"id":"repo-097","text":"containers and orchestration","relevant":["kubernetes/kubernetes","docker/compose"],"kind":"vague"}
+{"id":"repo-098","text":"AI image generation","relevant":["AUTOMATIC1111/stable-diffusion-webui"],"kind":"vague"}
+{"id":"repo-099","text":"LLM apps","relevant":["langchain-ai/langchain","ollama/ollama","ggml-org/llama.cpp","huggingface/transformers"],"kind":"vague"}
+{"id":"repo-100","text":"react routing","relevant":["remix-run/react-router","TanStack/router","vercel/next.js"],"kind":"vague"}
