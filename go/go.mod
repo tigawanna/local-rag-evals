@@ -1,4 +1,4 @@
-module github.com/tigawanna/local-rag-evals
+module github.com/tigawanna/local-rag-evals/go
 
 go 1.27
 

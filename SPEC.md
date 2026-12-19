@@ -7,7 +7,7 @@ Both apps implement this setup. The values are named constants with the same nam
 | Settings file | `apps/desktop/internal/embeddings/dims.go` | `apps/wails-desktop/internal/repoingest/search_settings.go` |
 | Fusion code | `frontend/src/modules/global-search/hybrid-rank.ts`, `packages/ai-chat/src/tools/semantic-search/fuse.ts` | `internal/repoingest/search_fuse.go` |
 
-To change a setting, change it in both apps and in the `Shared spec` row of the eval (`cmd/eval/configs.go`, `sharedMaxDistance`). Then re-run:
+To change a setting, change it in both apps and in the `Shared spec` row of the eval (`go/cmd/eval/configs.go`, `sharedMaxDistance`). Then re-run from `go/`:
 
 ```bash
 .cache/eval -corpus scifact,synthetic -cached-only -out results

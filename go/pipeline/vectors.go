@@ -7,8 +7,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/tigawanna/local-rag-evals/embed"
-	"github.com/tigawanna/local-rag-evals/vcache"
+	"github.com/tigawanna/local-rag-evals/go/embed"
+	"github.com/tigawanna/local-rag-evals/go/vcache"
 )
 
 // Vectors hands out full 768-d vectors, embedding only what the cache lacks.

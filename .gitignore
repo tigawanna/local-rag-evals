@@ -1,8 +1,10 @@
-# Embedding cache and scratch indexes: rebuilt by `go run ./cmd/eval`.
+# Embedding cache and scratch indexes: rebuilt by each runner.
 .cache/
-# Downloaded public datasets (licences vary; `go run ./cmd/prepare` refetches).
+# Downloaded public datasets (licences vary; `cd go && go run ./cmd/prepare` refetches).
 data/raw/
 data/scifact/
+data/synthetic/distractors.jsonl
 # Run logs
 *.log
-data/synthetic/distractors.jsonl
+# Node / WASM runners
+node_modules/

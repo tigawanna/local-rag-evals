@@ -6,7 +6,7 @@ package pipeline
 import (
 	"fmt"
 
-	"github.com/tigawanna/local-rag-evals/embed"
+	"github.com/tigawanna/local-rag-evals/go/embed"
 )
 
 // Chunking modes.

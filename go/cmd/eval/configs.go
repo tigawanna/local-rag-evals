@@ -3,8 +3,8 @@ package main
 import (
 	"fmt"
 
-	"github.com/tigawanna/local-rag-evals/fusion"
-	"github.com/tigawanna/local-rag-evals/pipeline"
+	"github.com/tigawanna/local-rag-evals/go/fusion"
+	"github.com/tigawanna/local-rag-evals/go/pipeline"
 )
 
 // Config is one row of the comparison table: a document representation, a

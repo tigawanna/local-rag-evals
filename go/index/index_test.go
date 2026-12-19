@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/tigawanna/local-rag-evals/corpus"
+	"github.com/tigawanna/local-rag-evals/go/corpus"
 )
 
 func TestRetrievers(t *testing.T) {

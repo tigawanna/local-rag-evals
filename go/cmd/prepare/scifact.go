@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/tigawanna/local-rag-evals/corpus"
+	"github.com/tigawanna/local-rag-evals/go/corpus"
 )
 
 // sciFactURL is BEIR's own mirror of the dataset (5,183 abstracts, 300 test

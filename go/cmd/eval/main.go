@@ -22,15 +22,15 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/tigawanna/local-rag-evals/corpus"
-	"github.com/tigawanna/local-rag-evals/pipeline"
-	"github.com/tigawanna/local-rag-evals/vcache"
+	"github.com/tigawanna/local-rag-evals/go/corpus"
+	"github.com/tigawanna/local-rag-evals/go/pipeline"
+	"github.com/tigawanna/local-rag-evals/go/vcache"
 )
 
 func main() {
 	var (
 		corpora   = flag.String("corpus", "scifact", "comma list of datasets under -data (scifact, synthetic, repos)")
-		dataDir   = flag.String("data", "data", "dataset folder")
+		dataDir   = flag.String("data", "../data", "dataset folder")
 		cachePath = flag.String("cache", ".cache/vectors.db", "vector cache")
 		groups    = flag.String("groups", "all", "comma list of sweep groups: "+strings.Join(sweepGroups, ","))
 		scale     = flag.String("scale", "", "corpus sizes for scale runs, e.g. 1000,10000,50000 (pads with <corpus>/distractors.jsonl)")

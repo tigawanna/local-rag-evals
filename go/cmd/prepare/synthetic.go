@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/tigawanna/local-rag-evals/corpus"
+	"github.com/tigawanna/local-rag-evals/go/corpus"
 )
 
 // The synthetic set imitates CraVfted's library: job posts, resumes and cover

@@ -25,8 +25,8 @@ import (
 	"github.com/liustack/sqlite"
 	"github.com/liustack/sqlite/ext/vec"
 
-	"github.com/tigawanna/local-rag-evals/corpus"
-	"github.com/tigawanna/local-rag-evals/vcache"
+	"github.com/tigawanna/local-rag-evals/go/corpus"
+	"github.com/tigawanna/local-rag-evals/go/vcache"
 )
 
 // Hit is one ranked result. Distance is cosine distance (0 identical, 2

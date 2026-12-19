@@ -1,6 +1,6 @@
 # Results, 2026-12-19
 
-The full sweep (`scripts/full-run.sh`) was stopped after about 2 h. Everything below comes from the vectors cached by then, built with `-cached-only`. Full tables: [results/scifact.md](results/scifact.md) and [results/synthetic.md](results/synthetic.md). The settings this led to are in [SPEC.md](SPEC.md).
+The full sweep (`go/scripts/full-run.sh`) was stopped after about 2 h. Everything below comes from the vectors cached by then, built with `-cached-only`. Full tables: [go/results/scifact.md](go/results/scifact.md) and [go/results/synthetic.md](go/results/synthetic.md). The settings this led to are in [SPEC.md](SPEC.md).
 
 | dataset | docs | queries | representations embedded |
 |---|---|---|---|

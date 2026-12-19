@@ -5,7 +5,7 @@ package fusion
 import (
 	"sort"
 
-	"github.com/tigawanna/local-rag-evals/index"
+	"github.com/tigawanna/local-rag-evals/go/index"
 )
 
 // Method names a way to combine the two lists.

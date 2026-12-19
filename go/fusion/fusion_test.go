@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/tigawanna/local-rag-evals/index"
+	"github.com/tigawanna/local-rag-evals/go/index"
 )
 
 func hits(ids ...string) []index.Hit {

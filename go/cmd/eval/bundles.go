@@ -7,9 +7,9 @@ import (
 	"math"
 	"path/filepath"
 
-	"github.com/tigawanna/local-rag-evals/corpus"
-	"github.com/tigawanna/local-rag-evals/embed"
-	"github.com/tigawanna/local-rag-evals/pipeline"
+	"github.com/tigawanna/local-rag-evals/go/corpus"
+	"github.com/tigawanna/local-rag-evals/go/embed"
+	"github.com/tigawanna/local-rag-evals/go/pipeline"
 )
 
 // checkBundles embeds a sample of docs and queries with 270m and each other

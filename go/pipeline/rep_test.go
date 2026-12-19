@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tigawanna/local-rag-evals/embed"
+	"github.com/tigawanna/local-rag-evals/go/embed"
 )
 
 func testTokenizer(t *testing.T) *embed.Tokenizer {

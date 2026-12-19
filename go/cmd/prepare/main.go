@@ -1,10 +1,10 @@
-// Command prepare builds the datasets under data/ as corpus JSONL:
+// Command prepare builds the shared datasets under ../data/ as corpus JSONL:
 //
 //	go run ./cmd/prepare -set scifact     BEIR SciFact (downloaded, test split)
 //	go run ./cmd/prepare -set synthetic   resume/job/cover-letter rows + distractors
 //	go run ./cmd/prepare -set repos       public GitHub READMEs (needs `gh` auth)
 //
-// Downloads land in data/raw/<set>/ and are only parsed, never executed.
+// Downloads land in ../data/raw/<set>/ and are only parsed, never executed.
 package main
 
 import (
@@ -15,7 +15,7 @@ import (
 
 func main() {
 	set := flag.String("set", "all", "scifact | synthetic | repos | all")
-	dataDir := flag.String("data", "data", "data folder")
+	dataDir := flag.String("data", "../data", "data folder")
 	flag.Parse()
 	steps := map[string]func(string) error{
 		"scifact":   prepareSciFact,

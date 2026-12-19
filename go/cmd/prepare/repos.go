@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/tigawanna/local-rag-evals/corpus"
+	"github.com/tigawanna/local-rag-evals/go/corpus"
 )
 
 // repoNames is a hand-picked set of well-known public repositories, so the

@@ -12,13 +12,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tigawanna/local-rag-evals/corpus"
-	"github.com/tigawanna/local-rag-evals/embed"
-	"github.com/tigawanna/local-rag-evals/fusion"
-	"github.com/tigawanna/local-rag-evals/index"
-	"github.com/tigawanna/local-rag-evals/metrics"
-	"github.com/tigawanna/local-rag-evals/pipeline"
-	"github.com/tigawanna/local-rag-evals/vcache"
+	"github.com/tigawanna/local-rag-evals/go/corpus"
+	"github.com/tigawanna/local-rag-evals/go/embed"
+	"github.com/tigawanna/local-rag-evals/go/fusion"
+	"github.com/tigawanna/local-rag-evals/go/index"
+	"github.com/tigawanna/local-rag-evals/go/metrics"
+	"github.com/tigawanna/local-rag-evals/go/pipeline"
+	"github.com/tigawanna/local-rag-evals/go/vcache"
 )
 
 type evalOptions struct {
