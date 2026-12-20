@@ -1,0 +1,10 @@
+{
+  "name": "@local-rag-evals/go",
+  "private": true,
+  "scripts": {
+    "build": "go build ./...",
+    "typecheck": "go vet ./...",
+    "test": "go test ./...",
+    "eval": "go run ./cmd/eval -corpus synthetic,scifact -cached-only"
+  }
+}

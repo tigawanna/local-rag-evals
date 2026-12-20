@@ -15,12 +15,27 @@ and measured against the same spec, so results compare across runtimes.
 | Path | What |
 |---|---|
 | [`go/`](go/) | Go runner (LiteRT + SQLite): the reference implementation. See [go/README.md](go/README.md). |
+| [`node/`](node/) | Node runner (Drizzle + better-sqlite3 + sqlite-vec): the same queries, on the index files the Go eval keeps. See [node/README.md](node/README.md). |
 | `data/` | Shared datasets (JSONL), language-agnostic. |
 | [SPEC.md](SPEC.md) | The shared search setup every runner and app follows. |
 | [RESULTS.md](RESULTS.md) | Findings from the Go runner. |
 
-Node.js and WASM runners go in sibling folders (`node/`, `wasm/`), read
-`../data`, and write their own `results/`.
+A WASM runner can go in a sibling `wasm/` folder. Runners read `../data`.
+Everything the eval computes is kept in one SQLite file per variant,
+`.cache/index/<corpus>/<rep>-<dims>d.db` (`keyword.db` for keyword-only rows):
+docs, FTS5 index, every chunk's model input with its 768-d and truncated
+vectors, the queries with theirs, and meta. There is no separate vector
+cache: any runner can open a file, search it, or embed its missing rows into
+it.
+
+Tasks run through [Turborepo](https://turborepo.com) on a pnpm workspace;
+`go/package.json` wraps the Go commands:
+
+```bash
+pnpm install
+pnpm test        # go test + node --test
+pnpm typecheck   # go vet + tsc
+```
 
 ## The shared search setup
 

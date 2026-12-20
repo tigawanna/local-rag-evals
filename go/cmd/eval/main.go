@@ -24,14 +24,13 @@ import (
 
 	"github.com/tigawanna/local-rag-evals/go/corpus"
 	"github.com/tigawanna/local-rag-evals/go/pipeline"
-	"github.com/tigawanna/local-rag-evals/go/vcache"
 )
 
 func main() {
 	var (
 		corpora   = flag.String("corpus", "scifact", "comma list of datasets under -data (scifact, synthetic, repos)")
 		dataDir   = flag.String("data", "../data", "dataset folder")
-		cachePath = flag.String("cache", ".cache/vectors.db", "vector cache")
+		legacy    = flag.String("legacy-cache", ".cache/vectors.db", "old vector cache to carry vectors over from, read only (delete it once every variant file is built)")
 		groups    = flag.String("groups", "all", "comma list of sweep groups: "+strings.Join(sweepGroups, ","))
 		scale     = flag.String("scale", "", "corpus sizes for scale runs, e.g. 1000,10000,50000 (pads with <corpus>/distractors.jsonl)")
 		bundles   = flag.String("bundles", "", "comma list of bundles to compare against 270m (text tower check), e.g. 440m,740m")
@@ -40,22 +39,23 @@ func main() {
 		download  = flag.Bool("download", false, "download missing bundles into the shared models folder")
 		probe     = flag.Bool("probe", true, "time fresh (uncached) doc and query embeds")
 		outDir    = flag.String("out", "", "also write each report as markdown into this folder")
-		embedOnly = flag.Bool("embed-only", false, "fill the vector cache and stop")
-		cached    = flag.Bool("cached-only", false, "never embed corpus texts: skip configs whose vectors are not cached")
+		embedOnly = flag.Bool("embed-only", false, "fill the variant files with vectors and stop")
+		cached    = flag.Bool("cached-only", false, "never embed corpus texts: skip configs whose vectors are not stored yet")
+		indexDir  = flag.String("index", "../.cache/index", "folder the index of every variant is kept in, one SQLite file each: <index>/<corpus>/<rep>-<dims>d.db")
 	)
 	flag.Parse()
 
 	// signal.NotifyContext cancels ctx on Ctrl-C, so a long embedding run
-	// stops after its current batch (already cached) instead of mid-write.
+	// stops after its current batch (already in the files) instead of mid-write.
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 
-	cache, err := vcache.Open(*cachePath)
+	store, err := newFileStore(ctx, *indexDir, *legacy)
 	if err != nil {
 		fatal(err)
 	}
-	defer cache.Close()
-	vectors := &pipeline.Vectors{Cache: cache, Workers: *workers, Threads: *threads, Download: *download, CachedOnly: *cached}
+	defer store.Close()
+	vectors := &pipeline.Vectors{Store: store, Workers: *workers, Threads: *threads, Download: *download, CachedOnly: *cached}
 	defer vectors.Close()
 
 	groupList := sweepGroups
@@ -64,7 +64,7 @@ func main() {
 	}
 
 	if *bundles != "" {
-		if err := checkBundles(ctx, vectors, *dataDir, splitList(*corpora)[0], splitList(*bundles), os.Stdout); err != nil {
+		if err := checkBundles(ctx, vectors, store, *indexDir, *dataDir, splitList(*corpora)[0], splitList(*bundles), os.Stdout); err != nil {
 			fatal(err)
 		}
 		return
@@ -110,7 +110,7 @@ func main() {
 				}
 				out = io.MultiWriter(os.Stdout, file)
 			}
-			err := evaluate(ctx, vectors, run, configs, evalOptions{probe: *probe, embedOnly: *embedOnly}, out)
+			err := evaluate(ctx, vectors, run, configs, evalOptions{probe: *probe, embedOnly: *embedOnly, indexDir: *indexDir, store: store}, out)
 			if file != nil {
 				file.Close()
 			}

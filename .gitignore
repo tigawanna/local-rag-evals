@@ -1,4 +1,4 @@
-# Embedding cache and scratch indexes: rebuilt by each runner.
+# Variant files (vectors + indexes), build output, logs.
 .cache/
 # Downloaded public datasets (licences vary; `cd go && go run ./cmd/prepare` refetches).
 data/raw/
@@ -8,3 +8,4 @@ data/synthetic/distractors.jsonl
 *.log
 # Node / WASM runners
 node_modules/
+.turbo/

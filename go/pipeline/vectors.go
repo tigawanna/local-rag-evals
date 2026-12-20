@@ -11,9 +11,18 @@ import (
 	"github.com/tigawanna/local-rag-evals/go/vcache"
 )
 
-// Vectors hands out full 768-d vectors, embedding only what the cache lacks.
+// Store holds full 768-d vectors by model input. The eval's store is the
+// variant files themselves (cmd/eval/store.go).
+type Store interface {
+	// GetMany returns the vectors it has, by index into keys.
+	GetMany(keys []vcache.Key) (map[int][]float32, error)
+	// PutMany keeps freshly embedded vectors (keys[i] ↔ vectors[i]).
+	PutMany(keys []vcache.Key, vectors [][]float32) error
+}
+
+// Vectors hands out full 768-d vectors, embedding only what the store lacks.
 type Vectors struct {
-	Cache     *vcache.Cache
+	Store     Store
 	ModelsDir string
 	Workers   int
 	Threads   int
@@ -24,7 +33,7 @@ type Vectors struct {
 	poolKey    string
 
 	// CachedOnly makes Get fail with ErrNotCached instead of embedding, so a
-	// report can be built from whatever an earlier run left in the cache.
+	// report can be built from whatever is already stored.
 	CachedOnly bool
 
 	// Throughput of what this process actually embedded.
@@ -34,8 +43,8 @@ type Vectors struct {
 }
 
 // ErrNotCached is returned by Get when CachedOnly is set and a text has no
-// cached vector.
-var ErrNotCached = errors.New("not in the vector cache")
+// stored vector.
+var ErrNotCached = errors.New("not embedded yet")
 
 // Close releases the open model pool.
 func (v *Vectors) Close() {
@@ -107,7 +116,7 @@ func (v *Vectors) Key(bundleID string, seqLen int, text, variant string) (vcache
 }
 
 // Get returns vectors for texts, embedding the missing ones in batches that
-// are written to the cache as they finish, so an interrupted run resumes.
+// are written to the store as they finish, so an interrupted run resumes.
 func (v *Vectors) Get(ctx context.Context, bundleID string, seqLen int, texts []string, variant, label string) ([][]float32, error) {
 	keys := make([]vcache.Key, len(texts))
 	for i, t := range texts {
@@ -117,7 +126,7 @@ func (v *Vectors) Get(ctx context.Context, bundleID string, seqLen int, texts []
 		}
 		keys[i] = k
 	}
-	found, err := v.Cache.GetMany(keys)
+	found, err := v.Store.GetMany(keys)
 	if err != nil {
 		return nil, err
 	}
@@ -182,7 +191,7 @@ func (v *Vectors) embedMissing(ctx context.Context, bundleID string, seqLen int,
 		v.EmbedDuration += time.Since(t0)
 		v.Embedded += len(idx)
 		v.EmbeddedTok += tokens
-		if err := v.Cache.PutMany(batchKeys, vecs); err != nil {
+		if err := v.Store.PutMany(batchKeys, vecs); err != nil {
 			return err
 		}
 		for j, i := range idx {

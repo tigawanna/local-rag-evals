@@ -24,6 +24,11 @@ import (
 type evalOptions struct {
 	probe     bool
 	embedOnly bool
+	// indexDir holds one SQLite file per variant:
+	// <indexDir>/<dataset>/<rep>-<dims>d.db, or keyword.db for keyword-only
+	// rows. The files are also where the vectors are kept (package index).
+	indexDir string
+	store    *fileStore
 }
 
 // repData is everything embedded for one representation of a dataset.
@@ -48,22 +53,41 @@ type result struct {
 }
 
 func evaluate(ctx context.Context, v *pipeline.Vectors, ds *corpus.Dataset, configs []Config, opts evalOptions, out io.Writer) error {
-	// 1. Embed (or read from the cache) every representation the configs use.
+	// 1. Embed (or read from the variant files) every representation the
+	// semantic configs use, writing one file per (representation, dims).
+	idxDir := filepath.Join(opts.indexDir, sanitize(ds.Name))
 	var reps []pipeline.Rep
+	dimsOf := map[pipeline.Rep][]int{}
 	for _, c := range configs {
+		if c.Dims == 0 {
+			continue
+		}
 		if !slices.Contains(reps, c.Rep) {
 			reps = append(reps, c.Rep)
 		}
+		if !slices.Contains(dimsOf[c.Rep], c.Dims) {
+			dimsOf[c.Rep] = append(dimsOf[c.Rep], c.Dims)
+		}
 	}
+	indexes := map[string]*index.Index{}
+	defer func() {
+		for _, idx := range indexes {
+			idx.Keep()
+		}
+	}()
 	data := map[pipeline.Rep]*repData{}
 	var skipped []string
 	for _, rep := range slices.Clone(reps) {
-		d, err := prepareRep(ctx, v, ds, rep)
+		d, files, err := prepareRep(ctx, v, opts.store, ds, rep, dimsOf[rep], idxDir)
+		for dims, idx := range files {
+			indexes[fmt.Sprintf("%s|%d", rep.Name(), dims)] = idx
+		}
 		if errors.Is(err, pipeline.ErrNotCached) {
-			// -cached-only: drop this representation and every config using it.
+			// -cached-only: drop this representation and every config using
+			// it. Its files stay, with whatever vectors they have.
 			skipped = append(skipped, err.Error())
 			reps = slices.DeleteFunc(reps, func(r pipeline.Rep) bool { return r == rep })
-			configs = slices.DeleteFunc(configs, func(c Config) bool { return c.Rep == rep })
+			configs = slices.DeleteFunc(configs, func(c Config) bool { return c.Rep == rep && c.Dims > 0 })
 			continue
 		}
 		if err != nil {
@@ -71,11 +95,11 @@ func evaluate(ctx context.Context, v *pipeline.Vectors, ds *corpus.Dataset, conf
 		}
 		data[rep] = d
 	}
-	if len(reps) == 0 {
-		return fmt.Errorf("%s: nothing cached yet", ds.Name)
+	if len(configs) == 0 {
+		return fmt.Errorf("%s: nothing embedded yet", ds.Name)
 	}
 	if opts.embedOnly {
-		fmt.Fprintf(os.Stderr, "%s: cache filled for %d representations\n", ds.Name, len(reps))
+		fmt.Fprintf(os.Stderr, "%s: variant files filled for %d representations\n", ds.Name, len(reps))
 		return nil
 	}
 
@@ -114,13 +138,6 @@ func evaluate(ctx context.Context, v *pipeline.Vectors, ds *corpus.Dataset, conf
 	}
 
 	// 3. Run every config.
-	indexes := map[string]*index.Index{}
-	defer func() {
-		for _, idx := range indexes {
-			idx.Close()
-		}
-	}()
-	idxDir := filepath.Join(".cache", "idx")
 	var results []result
 	for _, c := range configs {
 		key := fmt.Sprintf("%s|%d", c.Rep.Name(), c.Dims)
@@ -129,17 +146,9 @@ func evaluate(ctx context.Context, v *pipeline.Vectors, ds *corpus.Dataset, conf
 		}
 		idx, ok := indexes[key]
 		if !ok {
-			var vecs []index.DocVectors
-			if c.Dims > 0 {
-				vecs = make([]index.DocVectors, len(ds.Docs))
-				for i, chunks := range data[c.Rep].docVecs {
-					for _, vec := range chunks {
-						vecs[i] = append(vecs[i], vcache.Truncate(vec, c.Dims))
-					}
-				}
-			}
+			// Only keyword-only rows get here: semantic files were made above.
 			var err error
-			idx, err = index.Build(ctx, filepath.Join(idxDir, fmt.Sprintf("%s-%d.db", sanitize(ds.Name), len(indexes))), ds.Docs, vecs)
+			idx, err = index.OpenOrCreate(ctx, filepath.Join(idxDir, "keyword.db"), index.Meta{Dataset: ds.Name}, ds.Docs, nil, queryRows(ds, nil))
 			if err != nil {
 				return err
 			}
@@ -158,49 +167,101 @@ func evaluate(ctx context.Context, v *pipeline.Vectors, ds *corpus.Dataset, conf
 	return nil
 }
 
-// prepareRep builds the doc texts for rep and gets all their vectors.
-func prepareRep(ctx context.Context, v *pipeline.Vectors, ds *corpus.Dataset, rep pipeline.Rep) (*repData, error) {
+// queryRows pairs each labelled query with the text embedded for it
+// (inputs nil: a keyword-only file, nothing embedded).
+func queryRows(ds *corpus.Dataset, inputs []vcache.Key) []index.QueryRow {
+	rows := make([]index.QueryRow, len(ds.Queries))
+	for i, q := range ds.Queries {
+		rows[i] = index.QueryRow{Query: q}
+		if inputs != nil {
+			rows[i].Input, rows[i].Cut = inputs[i].Text, inputs[i].SeqLen
+		}
+	}
+	return rows
+}
+
+// prepareRep builds the doc texts for rep, opens (or creates) its variant
+// file for each width in dims, and fills them: first with every vector the
+// store already knows, then by embedding the rest, batch by batch. It
+// returns the files even when it fails with ErrNotCached, so the caller
+// keeps them.
+func prepareRep(ctx context.Context, v *pipeline.Vectors, st *fileStore, ds *corpus.Dataset, rep pipeline.Rep, dims []int, dir string) (*repData, map[int]*index.Index, error) {
 	tok, err := v.Tokenizer(rep.Bundle)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	var (
-		texts  []string
-		owner  []int // texts[i] belongs to ds.Docs[owner[i]]
-		tokens int
-		cut    int
+		texts   []string
+		owner   []int // texts[i] belongs to ds.Docs[owner[i]]
+		chunks  []index.ChunkRow
+		tokens  int
+		cutDocs int
 	)
 	for i, doc := range ds.Docs {
-		for _, t := range pipeline.DocTexts(tok, rep, doc.Title, doc.Text) {
+		for c, t := range pipeline.DocTexts(tok, rep, doc.Title, doc.Text) {
 			n := tok.Count(t)
 			tokens += min(n, rep.SeqLen)
+			cut := 0
 			if n > rep.SeqLen {
-				cut++
+				cutDocs++
+				cut = rep.SeqLen
 			}
 			texts = append(texts, t)
 			owner = append(owner, i)
+			chunks = append(chunks, index.ChunkRow{Doc: i, Chunk: c, Text: t, Cut: cut})
 		}
 	}
+	queries := make([]string, len(ds.Queries))
+	queryKeys := make([]vcache.Key, len(ds.Queries))
+	for i, q := range ds.Queries {
+		queries[i] = embed.QueryText(q.Text)
+		if queryKeys[i], err = v.Key(rep.Bundle, rep.SeqLen, queries[i], "query"); err != nil {
+			return nil, nil, err
+		}
+	}
+
+	if err := st.load(ds.Name); err != nil {
+		return nil, nil, err
+	}
+	files := map[int]*index.Index{}
+	for _, d := range dims {
+		m := index.Meta{Dataset: ds.Name, Rep: rep.Name(), Bundle: rep.Bundle, Dims: d}
+		idx, err := index.OpenOrCreate(ctx, filepath.Join(dir, fmt.Sprintf("%s-%dd.db", sanitize(rep.Name()), d)), m, ds.Docs, chunks, queryRows(ds, queryKeys))
+		if err != nil {
+			return nil, files, err
+		}
+		files[d] = idx
+		st.targets = append(st.targets, idx)
+	}
+	defer func() { st.targets = nil }()
+	if err := st.fill(); err != nil {
+		return nil, files, err
+	}
+
 	vecs, err := v.Get(ctx, rep.Bundle, rep.SeqLen, texts, "doc", ds.Name+" "+rep.Name())
 	if err != nil {
-		return nil, err
+		return nil, files, err
 	}
-	d := &repData{docVecs: make([][][]float32, len(ds.Docs)), texts: len(texts), cutDocs: cut}
+	d := &repData{docVecs: make([][][]float32, len(ds.Docs)), texts: len(texts), cutDocs: cutDocs}
 	if len(texts) > 0 {
 		d.avgTokens = float64(tokens) / float64(len(texts))
 	}
 	for i, vec := range vecs {
 		d.docVecs[owner[i]] = append(d.docVecs[owner[i]], vec)
 	}
-	queries := make([]string, len(ds.Queries))
-	for i, q := range ds.Queries {
-		queries[i] = embed.QueryText(q.Text)
+	if d.queryVecs, err = v.Get(ctx, rep.Bundle, rep.SeqLen, queries, "query", ds.Name+" queries"); err != nil {
+		return nil, files, err
 	}
-	d.queryVecs, err = v.Get(ctx, rep.Bundle, rep.SeqLen, queries, "query", ds.Name+" queries")
-	if err != nil {
-		return nil, err
+	// Vectors found in the old cache reach the files here.
+	if err := st.fill(); err != nil {
+		return nil, files, err
 	}
-	return d, nil
+	for _, idx := range files {
+		if n, err := idx.Missing(ctx); err != nil || n > 0 {
+			return nil, files, fmt.Errorf("%s: %d rows still without a vector (%v)", idx.Path(), n, err)
+		}
+	}
+	return d, files, nil
 }
 
 // runConfig answers every query under one config and scores it.
@@ -267,7 +328,7 @@ func runConfig(ctx context.Context, idx *index.Index, ds *corpus.Dataset, c Conf
 			r.lostRelevant = lost / lostDen
 		}
 	}
-	r.indexMB = float64(idx.VectorBytes+idx.FTSBytes) / (1 << 20)
+	r.indexMB = float64(idx.SearchBytes(ctx)) / (1 << 20)
 	return r, nil
 }
 

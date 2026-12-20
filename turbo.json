@@ -1,0 +1,19 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "tasks": {
+    "build": {
+      "outputs": []
+    },
+    "typecheck": {},
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "../data/**",
+        "../.cache/index/synthetic/270m-512-prompt-chunk-on-256d.db"
+      ]
+    },
+    "eval": {
+      "cache": false
+    }
+  }
+}

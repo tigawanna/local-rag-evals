@@ -1,10 +1,12 @@
-// Package vcache keeps every full 768-d vector the eval has computed, on
-// disk, so a rerun never embeds the same text twice. Smaller Matryoshka dims
-// (512/256/128) are never embedded: Truncate derives them from the cached
-// full vector, which is exactly what the apps do (CraVfted's dims.go).
+// Package vcache holds the vector helpers shared by the eval: the Key that
+// names one model input, the float32 blob encoding sqlite-vec reads, and
+// Truncate. Smaller Matryoshka dims (512/256/128) are never embedded:
+// Truncate derives them from the full vector, which is exactly what the apps
+// do (CraVfted's dims.go).
 //
-// Storage is one SQLite table (key TEXT PRIMARY KEY, vector BLOB) through
-// the same liustack/sqlite engine the index package uses.
+// Cache is the old standalone vector cache (.cache/vectors.db). Vectors now
+// live in the variant files (package index); the eval only reads an old
+// cache, to carry its vectors over, and it can be deleted afterwards.
 package vcache
 
 import (
@@ -46,6 +48,15 @@ func (k Key) ID() string {
 // Cache is an open vector cache.
 type Cache struct {
 	db *sql.DB
+}
+
+// OpenExisting opens an old cache at path, or returns an error satisfying
+// errors.Is(err, os.ErrNotExist) when there is none.
+func OpenExisting(path string) (*Cache, error) {
+	if _, err := os.Stat(path); err != nil {
+		return nil, err
+	}
+	return Open(path)
 }
 
 // Open opens (creating) the cache database at path.
